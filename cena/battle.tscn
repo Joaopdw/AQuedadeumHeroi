@@ -1,9 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4q358tkkpdy1"]
+[gd_scene format=3 uid="uid://b4q358tkkpdy1"]
 
 [ext_resource type="PackedScene" uid="uid://c61u4hy1wiliy" path="res://cena/window_default.tscn" id="1_ip7xm"]
 [ext_resource type="Theme" uid="uid://t81p51k8v07f" path="res://default_Theme.tres" id="1_oxp8w"]
+[ext_resource type="Script" uid="uid://jbl85eal5jp7" path="res://scripts/BattleCena.gd" id="2_451rv"]
+[ext_resource type="Texture2D" uid="uid://1165xivesx7j" path="res://Art/BattleCenario.png" id="3_8mk6g"]
+[ext_resource type="Script" uid="uid://to52f3nax1xo" path="res://scripts/event_queue.gd" id="3_74bkd"]
+[ext_resource type="PackedScene" uid="uid://dfw5gwdrowkft" path="res://cena/PlayersBattle.tscn" id="3_q7luu"]
+[ext_resource type="Script" uid="uid://1yjq2q278h3b" path="res://scripts/v_options.gd" id="4_8mk6g"]
+[ext_resource type="Script" uid="uid://bx36h8qofkilq" path="res://scripts/battle/PlayerUnit.gd" id="6_sik42"]
+[ext_resource type="Script" uid="uid://bgi2vlu45eylr" path="res://scripts/battle/EnemyUnit.gd" id="9_451rv"]
+[ext_resource type="PackedScene" uid="uid://dn45a8bvm5yc1" path="res://cena/enemy.tscn" id="10_451rv"]
 
-[node name="Battle" type="Control"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sik42"]
+texture = ExtResource("3_8mk6g")
+
+[node name="Battle" type="Control" unique_id=98931236]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,81 +22,243 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_oxp8w")
+script = ExtResource("2_451rv")
 
-[node name="Backgroud" type="ColorRect" parent="."]
+[node name="EventQueue" type="Node" parent="." unique_id=253628430]
+script = ExtResource("3_74bkd")
+
+[node name="Panel" type="Panel" parent="." unique_id=27975135]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.0436631, 0.2405, 0.412861, 1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_sik42")
 
-[node name="Bottom" type="HBoxContainer" parent="."]
-custom_minimum_size = Vector2(200, 52)
+[node name="Options" parent="." unique_id=1543072277 instance=ExtResource("1_ip7xm")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -48.0
-offset_right = 100.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 2
-alignment = 1
-
-[node name="Enemies" parent="Bottom" instance=ExtResource("1_ip7xm")]
-layout_mode = 2
-
-[node name="Players" parent="Bottom" instance=ExtResource("1_ip7xm")]
-layout_mode = 2
-size_flags_stretch_ratio = 2.0
-
-[node name="Options" parent="." instance=ExtResource("1_ip7xm")]
-custom_minimum_size = Vector2(48, 52)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -86.0
-offset_top = -52.0
-offset_right = -38.0
+offset_left = 64.0
+offset_top = -152.0
+offset_right = 182.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_stretch_ratio = 2.0
+mouse_filter = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Options"]
+[node name="VOptions" type="VBoxContainer" parent="Options" unique_id=834475016]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -17.5
-offset_top = -23.5
-offset_right = 17.5
-offset_bottom = 23.5
+offset_left = -52.0
+offset_top = -67.0
+offset_right = 53.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = -3
+mouse_filter = 0
+theme_override_constants/separation = 4
+script = ExtResource("4_8mk6g")
 
-[node name="Atack" type="Button" parent="Options/VBoxContainer"]
+[node name="atack" type="Button" parent="Options/VOptions" unique_id=1338238868]
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Atack"
 
-[node name="magic" type="Button" parent="Options/VBoxContainer"]
+[node name="defend" type="Button" parent="Options/VOptions" unique_id=813750352]
 layout_mode = 2
-text = "Magic"
+theme_override_font_sizes/font_size = 16
+text = "Defend"
 
-[node name="item" type="Button" parent="Options/VBoxContainer"]
+[node name="item" type="Button" parent="Options/VOptions" unique_id=31402784]
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Item"
 
-[node name="defend" type="Button" parent="Options/VBoxContainer"]
+[node name="fugir" type="Button" parent="Options/VOptions" unique_id=1616267792]
 layout_mode = 2
-text = "Defend"
+theme_override_font_sizes/font_size = 16
+text = "Fugir"
+
+[node name="Players" type="Control" parent="." unique_id=2067056552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_sik42")
+metadata/_edit_lock_ = true
+
+[node name="PlayerBattle" parent="Players" unique_id=729534720 instance=ExtResource("3_q7luu")]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 217.0
+offset_right = 246.0
+offset_bottom = 287.0
+
+[node name="Enemies" type="Control" parent="." unique_id=65071850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_451rv")
+metadata/_edit_lock_ = true
+
+[node name="Enemy" parent="Enemies" unique_id=210736978 instance=ExtResource("10_451rv")]
+layout_mode = 0
+offset_left = 577.0
+offset_top = 164.0
+offset_right = 657.0
+offset_bottom = 228.0
+
+[node name="HUD" type="Control" parent="." unique_id=1794933223]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="PlayerHUD" type="NinePatchRect" parent="HUD" unique_id=639606665]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 420.0
+offset_right = 220.0
+offset_bottom = 532.0
+
+[node name="PlayerName" type="Label" parent="HUD/PlayerHUD" unique_id=1907816977]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 212.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Herói"
+
+[node name="LabelHP" type="Label" parent="HUD/PlayerHUD" unique_id=1672793880]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 30.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP"
+
+[node name="PlayerHP" type="ProgressBar" parent="HUD/PlayerHUD" unique_id=902435521]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 34.0
+offset_right = 204.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+
+[node name="LabelMP" type="Label" parent="HUD/PlayerHUD" unique_id=1482920706]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 56.0
+offset_right = 30.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.5, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "MP"
+
+[node name="PlayerMP" type="ProgressBar" parent="HUD/PlayerHUD" unique_id=1343679200]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 58.0
+offset_right = 204.0
+offset_bottom = 74.0
+value = 100.0
+show_percentage = false
+
+[node name="PlayerHPValue" type="Label" parent="HUD/PlayerHUD" unique_id=371613031]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 78.0
+offset_right = 212.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "100 / 100"
+
+[node name="EnemyHUD" type="NinePatchRect" parent="HUD" unique_id=957039789]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 8.0
+offset_right = 952.0
+offset_bottom = 90.0
+
+[node name="EnemyName" type="Label" parent="HUD/EnemyHUD" unique_id=1312187601]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 204.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(1, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 14
+text = "Inimigo"
+
+[node name="LabelEnemyHP" type="Label" parent="HUD/EnemyHUD" unique_id=576429639]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 30.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP"
+
+[node name="EnemyHP" type="ProgressBar" parent="HUD/EnemyHUD" unique_id=1432864468]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 34.0
+offset_right = 204.0
+offset_bottom = 50.0
+value = 100.0
+show_percentage = false
+
+[node name="EnemyHPValue" type="Label" parent="HUD/EnemyHUD" unique_id=249202292]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 56.0
+offset_right = 204.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "40 / 40"
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1669772824]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 337.0
+offset_right = 555.0
+offset_bottom = 377.0
+theme_override_colors/font_color = Color(1, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="pressed" from="Options/VOptions/atack" to="." method="_on_atack_pressed"]
+[connection signal="pressed" from="Options/VOptions/defend" to="." method="_on_defend_pressed"]
+[connection signal="pressed" from="Options/VOptions/item" to="." method="_on_item_pressed"]
+[connection signal="pressed" from="Options/VOptions/fugir" to="Options/VOptions" method="_on_fugir_pressed"]

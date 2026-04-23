@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://louasfy7bsu8"
+path="res://.godot/imported/SpriteFelicia.ase-e5f002b9139aeea6d9a398b78c7db8c8.res"
+
+[deps]
+
+source_file="res://Art/Spritesheet/SpriteFelicia.ase"
+dest_files=["res://.godot/imported/SpriteFelicia.ase-e5f002b9139aeea6d9a398b78c7db8c8.res"]
+
+[params]
+

@@ -1,8 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://bvfki0m4puq1q"]
+[gd_scene format=3 uid="uid://bvfki0m4puq1q"]
 
-[ext_resource type="Script" uid="uid://bcl30ac8nkjdc" path="res://scripts/menu.gd" id="1_wqqru"]
+[ext_resource type="Script" uid="uid://bcl30ac8nkjdc" path="res://scripts/MenuInicial.gd" id="1_wqqru"]
+[ext_resource type="Texture2D" uid="uid://7g38jit5jq4w" path="res://Art/lanca.jpg" id="2_y0uoy"]
+[ext_resource type="Script" uid="uid://cekxe1x2u2epw" path="res://scripts/MenuNavigation.gd" id="3_r5fjf"]
+[ext_resource type="AudioStream" uid="uid://bdhsyfvi1ivgr" path="res://Art/Dont-Forget-Me(chosic.com).mp3" id="3_sbl6x"]
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" unique_id=1292548143]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,50 +14,63 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wqqru")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=224466727]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.13455, 0.090801, 0.332712, 1)
+color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="."]
+[node name="Lanca" type="Sprite2D" parent="." unique_id=1419502445]
+position = Vector2(377.062, 269.938)
+scale = Vector2(0.527222, 0.527222)
+texture = ExtResource("2_y0uoy")
+
+[node name="Label" type="Label" parent="." unique_id=1914562881]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.0
-offset_right = 20.0
-offset_bottom = 11.0
+offset_left = -148.0
+offset_top = -128.0
+offset_right = 22.0
+offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(3, 3)
 text = "The Fall of a Hero"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=481202685]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
+offset_left = 36.0
+offset_top = -303.0
+offset_right = 183.0
+offset_bottom = -165.0
 grow_horizontal = 2
 grow_vertical = 0
+script = ExtResource("3_r5fjf")
 
-[node name="Start" type="Button" parent="VBoxContainer"]
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=814914528]
 layout_mode = 2
 text = "Iniciar"
 
-[node name="Exit" type="Button" parent="VBoxContainer"]
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1999874615]
 layout_mode = 2
 text = "Sair"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=153048401]
+stream = ExtResource("3_sbl6x")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

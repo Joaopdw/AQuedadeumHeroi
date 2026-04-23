@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bjmsrbi5166br"]
+[gd_scene format=3 uid="uid://bjmsrbi5166br"]
 
 [ext_resource type="Script" uid="uid://ddvbte24ej5li" path="res://scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cge6c7q7b45uq" path="res://Art/Spritesheet/hero-Stop.png" id="2_sweqy"]
@@ -6,13 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://dr3lcio7v87gb" path="res://Art/Spritesheet/hero-walk-right.png" id="4_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://8f7njn6pn3wo" path="res://Art/Spritesheet/hero-walk-front-Sheet-Sheet-sheet-sheet.png" id="5_dw050"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd4cu"]
 atlas = ExtResource("2_sweqy")
-region = Rect2(0, 0, 48, 32)
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye1b5"]
 atlas = ExtResource("2_sweqy")
-region = Rect2(48, 0, 48, 32)
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
 atlas = ExtResource("3_2hs0m")
@@ -98,10 +98,13 @@ region = Rect2(96, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b26j0")
+"texture": SubResource("AtlasTexture_qd4cu")
 }, {
-"duration": 0.2,
-"texture": SubResource("AtlasTexture_n7ghd")
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_ye1b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd4cu")
 }],
 "loop": true,
 "name": &"default",
@@ -184,15 +187,16 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
-radius = 8.0
+radius = 34.0
+height = 134.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=648860233]
 script = ExtResource("1_onrkg")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1367677863]
+scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_634y6")
-animation = &"walkRight"
-frame_progress = 0.0191186
+frame_progress = 0.0767365
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=783794854]
 shape = SubResource("CapsuleShape2D_hqtel")

@@ -11,7 +11,7 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2secw"]
 
 [resource]
-Button/font_sizes/font_size = 8
+Button/font_sizes/font_size = 24
 Button/styles/disabled = SubResource("StyleBoxEmpty_v7iqq")
 Button/styles/focus = SubResource("StyleBoxEmpty_68bbl")
 Button/styles/hover = SubResource("StyleBoxEmpty_p17xt")
