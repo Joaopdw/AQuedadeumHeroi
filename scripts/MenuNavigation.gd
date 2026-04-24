@@ -12,8 +12,8 @@ extends VBoxContainer
 @export var color_normal:   Color = Color(1, 1, 1, 1)
 @export var color_hovered:  Color = Color(1, 1, 0.4, 1)   # amarelo pixel art
 @export var color_disabled: Color = Color(0.4, 0.4, 0.4, 1)
-@export var prefix_hovered: String = "▶ "
-@export var prefix_normal:  String = "    "               # espaço para alinhar
+@export var prefix_hovered: String = "▶"
+@export var prefix_normal:  String = ""               # espaço para alinhar
  
 # Áudio opcional — arraste um AudioStreamPlayer no Inspector
 @export var sfx_hover:   AudioStreamPlayer = null

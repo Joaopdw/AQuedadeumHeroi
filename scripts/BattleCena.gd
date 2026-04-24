@@ -13,6 +13,7 @@ extends Control
  
 var player: PlayerUnit
 var enemy: EnemyUnit
+var _inventory_ui: InventoryUI = null
  
 func _ready() -> void:
 	BattleManager.battle_started.connect(_on_battle_started)
@@ -24,6 +25,9 @@ func _ready() -> void:
 	player.unit_name = "Felicia"
 	player.hp_changed.connect(_on_player_hp_changed)
 	player.died.connect(_on_player_died)
+ 
+	# Vincula o player ao Inventory para efeitos de consumíveis
+	Inventory.bind_player(player)
  
 	enemy = EnemyUnit.new()
 	enemy.unit_name = "Lobo"
@@ -38,9 +42,15 @@ func _ready() -> void:
 	enemy.gold_reward = 10
 	enemy.ai_type   = EnemyAI.AIType.AGGRESSIVE
 	enemy.skills    = ["attack"]
-	enemy.loot_table = [{"item": "Potion", "chance": 0.3}]
+	enemy.loot_table = [{"item": "potion_hp", "chance": 0.3}]
 	enemy.hp_changed.connect(_on_enemy_hp_changed)
 	enemy.died.connect(_on_enemy_died)
+ 
+	# Carrega InventoryUI se existir na cena
+	_inventory_ui = get_node_or_null("InventoryUI")
+	if _inventory_ui:
+		_inventory_ui.item_used_in_battle.connect(_on_inventory_item_used)
+		_inventory_ui.closed.connect(_on_inventory_closed)
  
 	BattleManager.start_battle([player], [enemy])
  
@@ -67,12 +77,16 @@ func _on_action_resolved(result: Dictionary) -> void:
  
 func _on_battle_ended(victory: bool) -> void:
 	battle_ui.set_buttons_disabled(true)
+ 
 	if victory:
+		# Adiciona drops ao inventário real
+		if BattleManager.pending_items.size() > 0:
+			for item_id in BattleManager.pending_items:
+				Inventory.add_item_by_id(item_id)
 		_show_message("Vitória!")
 	else:
 		_show_message("Você foi derrotado...")
  
-	# Aguarda um momento para o jogador ver o resultado, depois volta ao mapa
 	await get_tree().create_timer(2.0).timeout
 	BattleManager.return_to_map()
  
@@ -93,7 +107,26 @@ func _on_defend_pressed() -> void:
 func _on_item_pressed() -> void:
 	if BattleManager.state != BattleManager.BattleState.PLAYER_TURN:
 		return
-	BattleManager.execute_player_action("heal", player)
+	if _inventory_ui:
+		battle_ui.set_buttons_disabled(true)
+		_inventory_ui.open(InventoryUI.Mode.CONSUMABLES_ONLY, player)
+	else:
+		# Fallback: usa cura básica se não tiver UI de inventário
+		BattleManager.execute_player_action("heal", player)
+ 
+# Chamado quando o jogador usa um item pela InventoryUI durante a batalha
+func _on_inventory_item_used(result: Dictionary) -> void:
+	_show_message(result.get("message", ""))
+	_update_hud()
+	await get_tree().create_timer(1.0).timeout
+	# Avança o turno como se fosse uma ação normal
+	BattleManager.current_unit_index += 1
+	BattleManager._next_turn()
+ 
+func _on_inventory_closed() -> void:
+	# Se fechou sem usar item e ainda é turno do player, reativa os botões
+	if BattleManager.state == BattleManager.BattleState.PLAYER_TURN:
+		battle_ui.show_action_menu()
  
 # -------------------------------------------------------
 # Callbacks de HP
@@ -139,3 +172,4 @@ func _update_hud() -> void:
 func _show_message(text: String) -> void:
 	if message_label:
 		message_label.text = text
+ 

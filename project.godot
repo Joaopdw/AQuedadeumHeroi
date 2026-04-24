@@ -24,6 +24,7 @@ MenuManager="*res://scripts/MenuInicial.gd"
 BattleManager="*uid://dbnstnlqtlw5e"
 SaveManager="*uid://dql7uum7aays"
 PauseMenu="*uid://iswokxpbk63e"
+Inventory="*uid://cbf0p38use1sr"
 
 [display]
 

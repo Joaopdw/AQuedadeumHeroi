@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bbna7a3s7l7rm" path="res://PauseMenu.gd" id="1_lkpsf"]
 [ext_resource type="Script" uid="uid://cekxe1x2u2epw" path="res://scripts/MenuNavigation.gd" id="2_134pt"]
+[ext_resource type="PackedScene" uid="uid://idembdtm5ebd" path="res://cena/InventoryUI.tscn" id="3_ql11j"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=2128468766]
 script = ExtResource("1_lkpsf")
+
+[node name="InventoryUI" parent="." unique_id=707863574 instance=ExtResource("3_ql11j")]
+layer = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=955134279]
 anchors_preset = 15
@@ -44,6 +48,10 @@ text = "Continuar"
 layout_mode = 2
 text = "Salvar"
 
+[node name="BtnInventario" type="Button" parent="Panel/VBox" unique_id=1414430790]
+layout_mode = 2
+text = "Inventario"
+
 [node name="LabelGold" type="Label" parent="Panel/VBox" unique_id=414731279]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -68,4 +76,5 @@ text = "Sair"
 
 [connection signal="pressed" from="Panel/VBox/BtnContinuar" to="." method="_on_btn_continuar_pressed"]
 [connection signal="pressed" from="Panel/VBox/BtnSalvar" to="." method="_on_btn_salvar_pressed"]
+[connection signal="pressed" from="Panel/VBox/BtnInventario" to="." method="_on_btn_inventario_pressed"]
 [connection signal="pressed" from="Panel/VBox/BtnSair" to="." method="_on_btn_sair_pressed"]

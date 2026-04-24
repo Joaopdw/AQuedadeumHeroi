@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b7koduofbeimd"]
+
+[ext_resource type="Script" uid="uid://bpw2hhgdobijo" path="res://scripts/resources/ItemData.gd" id="1_ar7cw"]
+
+[resource]
+script = ExtResource("1_ar7cw")
+id = "potion_hp"
+display_name = "Poção"
+description = "Uma poção simples de recuperação"
+hp_restore = 20
+buy_price = 15
+sell_price = 10
+metadata/_custom_type_script = "uid://bpw2hhgdobijo"

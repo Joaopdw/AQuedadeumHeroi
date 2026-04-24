@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bx36h8qofkilq" path="res://scripts/battle/PlayerUnit.gd" id="6_sik42"]
 [ext_resource type="Script" uid="uid://bgi2vlu45eylr" path="res://scripts/battle/EnemyUnit.gd" id="9_451rv"]
 [ext_resource type="PackedScene" uid="uid://dn45a8bvm5yc1" path="res://cena/enemy.tscn" id="10_451rv"]
+[ext_resource type="PackedScene" uid="uid://idembdtm5ebd" path="res://cena/InventoryUI.tscn" id="11_t8i1q"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sik42"]
 texture = ExtResource("3_8mk6g")
@@ -45,8 +46,8 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 64.0
-offset_top = -152.0
-offset_right = 182.0
+offset_top = -167.0
+offset_right = 192.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_stretch_ratio = 2.0
@@ -67,7 +68,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 theme_override_constants/separation = 4
+alignment = 1
 script = ExtResource("4_8mk6g")
+prefix_hovered = "▶"
+prefix_normal = ""
 
 [node name="atack" type="Button" parent="Options/VOptions" unique_id=1338238868]
 layout_mode = 2
@@ -257,6 +261,9 @@ theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="InventoryUI" parent="." unique_id=1848516744 instance=ExtResource("11_t8i1q")]
+visible = false
 
 [connection signal="pressed" from="Options/VOptions/atack" to="." method="_on_atack_pressed"]
 [connection signal="pressed" from="Options/VOptions/defend" to="." method="_on_defend_pressed"]

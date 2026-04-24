@@ -58,6 +58,8 @@ offset_bottom = -165.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("3_r5fjf")
+prefix_hovered = "▶"
+prefix_normal = ""
 
 [node name="Start" type="Button" parent="VBoxContainer" unique_id=814914528]
 layout_mode = 2

@@ -10,21 +10,20 @@ func _ready() -> void:
 	add_to_group("player")
 	animation.play("default")
  
-	# Cria e inicializa o PlayerUnit
 	unit = PlayerUnit.new()
 	unit.init()
  
-	# Carrega save se existir
+	# Vincula o Inventory ao unit antes de carregar o save
+	Inventory.bind_player(unit)
+ 
 	if SaveManager.has_save():
 		var data := SaveManager.load_game()
 		SaveManager.apply(data, self, unit)
  
-	# Reposiciona se voltou de batalha
 	if BattleManager.return_position != Vector2.ZERO:
 		global_position = BattleManager.return_position
 		BattleManager.return_position = Vector2.ZERO
  
-	# Coleta recompensas pendentes da batalha anterior
 	if BattleManager.has_pending_rewards:
 		BattleManager.collect_rewards(unit)
  
