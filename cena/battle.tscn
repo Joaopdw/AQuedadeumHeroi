@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://jbl85eal5jp7" path="res://scripts/BattleCena.gd" id="2_451rv"]
 [ext_resource type="Texture2D" uid="uid://1165xivesx7j" path="res://Art/BattleCenario.png" id="3_8mk6g"]
 [ext_resource type="Script" uid="uid://to52f3nax1xo" path="res://scripts/event_queue.gd" id="3_74bkd"]
-[ext_resource type="PackedScene" uid="uid://dfw5gwdrowkft" path="res://cena/PlayersBattle.tscn" id="3_q7luu"]
 [ext_resource type="Script" uid="uid://1yjq2q278h3b" path="res://scripts/v_options.gd" id="4_8mk6g"]
 [ext_resource type="Script" uid="uid://bx36h8qofkilq" path="res://scripts/battle/PlayerUnit.gd" id="6_sik42"]
+[ext_resource type="Texture2D" uid="uid://cwwca36rbsqdl" path="res://Art/CombateFelicia2.png" id="8_t8i1q"]
 [ext_resource type="Script" uid="uid://bgi2vlu45eylr" path="res://scripts/battle/EnemyUnit.gd" id="9_451rv"]
-[ext_resource type="PackedScene" uid="uid://dn45a8bvm5yc1" path="res://cena/enemy.tscn" id="10_451rv"]
+[ext_resource type="Texture2D" uid="uid://ce4tnpupocrmf" path="res://Art/Lobo1.png" id="10_5n8bl"]
 [ext_resource type="PackedScene" uid="uid://idembdtm5ebd" path="res://cena/InventoryUI.tscn" id="11_t8i1q"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sik42"]
@@ -104,12 +104,10 @@ mouse_filter = 2
 script = ExtResource("6_sik42")
 metadata/_edit_lock_ = true
 
-[node name="PlayerBattle" parent="Players" unique_id=729534720 instance=ExtResource("3_q7luu")]
-layout_mode = 0
-offset_left = 182.0
-offset_top = 217.0
-offset_right = 246.0
-offset_bottom = 287.0
+[node name="PlayerBattle" type="Sprite2D" parent="Players" unique_id=1523902175]
+position = Vector2(325, 355)
+scale = Vector2(3.8984375, 3.8984375)
+texture = ExtResource("8_t8i1q")
 
 [node name="Enemies" type="Control" parent="." unique_id=65071850]
 layout_mode = 1
@@ -122,12 +120,10 @@ mouse_filter = 2
 script = ExtResource("9_451rv")
 metadata/_edit_lock_ = true
 
-[node name="Enemy" parent="Enemies" unique_id=210736978 instance=ExtResource("10_451rv")]
-layout_mode = 0
-offset_left = 577.0
-offset_top = 164.0
-offset_right = 657.0
-offset_bottom = 228.0
+[node name="Enemy" type="Sprite2D" parent="Enemies" unique_id=1467445272]
+position = Vector2(654.46875, 268.625)
+scale = Vector2(3.3007813, 3.3007813)
+texture = ExtResource("10_5n8bl")
 
 [node name="HUD" type="Control" parent="." unique_id=1794933223]
 layout_mode = 1
@@ -252,11 +248,11 @@ text = "40 / 40"
 
 [node name="MessageLabel" type="Label" parent="HUD" unique_id=1669772824]
 layout_mode = 0
-offset_left = 75.0
-offset_top = 337.0
-offset_right = 555.0
-offset_bottom = 377.0
-theme_override_colors/font_color = Color(1, 1, 0.6, 1)
+offset_left = 42.0
+offset_top = 60.0
+offset_right = 522.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 0.91764706, 0.34901962, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 vertical_alignment = 1
