@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cv8urtn1aq5su"]
+
+[ext_resource type="Script" uid="uid://bpw2hhgdobijo" path="res://scripts/resources/ItemData.gd" id="1_61nvc"]
+[ext_resource type="Texture2D" uid="uid://cyux5j8cn538w" path="res://Art/Poção de Mana Felicia.png" id="1_xnkxm"]
+
+[resource]
+script = ExtResource("1_61nvc")
+id = "potion_mp"
+display_name = "Poção de Mana"
+description = "Um catalizador simples de mana"
+icon = ExtResource("1_xnkxm")
+mp_restore = 10
+buy_price = 20
+sell_price = 12
+metadata/_custom_type_script = "uid://bpw2hhgdobijo"

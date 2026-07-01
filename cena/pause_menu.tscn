@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://iswokxpbk63e"]
+
+[ext_resource type="Script" uid="uid://bbna7a3s7l7rm" path="res://scripts/PauseMenu.gd" id="1_lkpsf"]
+[ext_resource type="Script" uid="uid://cekxe1x2u2epw" path="res://scripts/MenuNavigation.gd" id="2_134pt"]
+[ext_resource type="PackedScene" uid="uid://idembdtm5ebd" path="res://cena/InventoryUI.tscn" id="3_ql11j"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2128468766]
+script = ExtResource("1_lkpsf")
+
+[node name="InventoryUI" parent="." unique_id=707863574 instance=ExtResource("3_ql11j")]
+layer = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=955134279]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelTitulo" type="Label" parent="Panel" unique_id=794264117]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 102.0
+offset_right = 170.0
+offset_bottom = 158.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "The Fall of a Hero"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1933245667]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 169.0
+offset_right = 603.0
+offset_bottom = 503.0
+script = ExtResource("2_134pt")
+
+[node name="BtnContinuar" type="Button" parent="Panel/VBox" unique_id=1703249085]
+layout_mode = 2
+text = "Continuar"
+
+[node name="BtnSalvar" type="Button" parent="Panel/VBox" unique_id=427379740]
+layout_mode = 2
+text = "Salvar"
+
+[node name="BtnInventario" type="Button" parent="Panel/VBox" unique_id=1414430790]
+layout_mode = 2
+text = "Inventario"
+
+[node name="LabelGold" type="Label" parent="Panel/VBox" unique_id=414731279]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Gold"
+horizontal_alignment = 1
+
+[node name="LabelLevel" type="Label" parent="Panel/VBox" unique_id=2044187964]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Level"
+horizontal_alignment = 1
+
+[node name="LabelXP" type="Label" parent="Panel/VBox" unique_id=499265168]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "XP"
+horizontal_alignment = 1
+
+[node name="BtnSair" type="Button" parent="Panel/VBox" unique_id=1610315664]
+layout_mode = 2
+text = "Sair"
+
+[connection signal="pressed" from="Panel/VBox/BtnContinuar" to="." method="_on_btn_continuar_pressed"]
+[connection signal="pressed" from="Panel/VBox/BtnSalvar" to="." method="_on_btn_salvar_pressed"]
+[connection signal="pressed" from="Panel/VBox/BtnInventario" to="." method="_on_btn_inventario_pressed"]
+[connection signal="pressed" from="Panel/VBox/BtnSair" to="." method="_on_btn_sair_pressed"]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfw5gwdrowkft"]
+
+[ext_resource type="Texture2D" uid="uid://cwwca36rbsqdl" path="res://Art/CombateFelicia2.png" id="1_05aq2"]
+
+[node name="TextureButton" type="TextureButton"]
+offset_right = 64.0
+offset_bottom = 70.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("1_05aq2")

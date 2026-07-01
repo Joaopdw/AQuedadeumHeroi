@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ck8vhmwa3gkg"]
+
+[ext_resource type="Script" uid="uid://bo834pixd4rem" path="res://scripts/pantano.gd" id="1_a7mdp"]
+[ext_resource type="Texture2D" uid="uid://lmmeiaqhbhh1" path="res://Art/Mausoleu.png" id="2_a7mdp"]
+[ext_resource type="Script" uid="uid://cxiccd62qvy7u" path="res://scripts/area_battle.gd" id="3_bbbmp"]
+[ext_resource type="Script" uid="uid://betjjyhqkclrc" path="res://scripts/ExitArea.gd" id="4_a7mdp"]
+[ext_resource type="Script" uid="uid://pael60mxdmhp" path="res://scripts/resources/EnemyData.gd" id="4_cdllk"]
+[ext_resource type="Resource" uid="uid://bqe0jpsinj81u" path="res://resources/Enemies/Lobo.tres" id="5_jx78q"]
+[ext_resource type="PackedScene" uid="uid://bjmsrbi5166br" path="res://cena/player.tscn" id="5_n5ll2"]
+[ext_resource type="Resource" uid="uid://cdwg0ly0cm76a" path="res://resources/Enemies/Slime.tres" id="6_sq8if"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7mdp"]
+size = Vector2(1321.5, 1369.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbbmp"]
+size = Vector2(126, 233)
+
+[node name="Mausoleu" type="Node2D" unique_id=625142456]
+script = ExtResource("1_a7mdp")
+
+[node name="Mapa" type="Sprite2D" parent="." unique_id=194002549]
+position = Vector2(810, -615.00006)
+scale = Vector2(2.4577923, 2.4577918)
+texture = ExtResource("2_a7mdp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1172514077]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_bbbmp")
+enemies = Array[ExtResource("4_cdllk")]([ExtResource("5_jx78q"), ExtResource("6_sq8if")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1551993153]
+position = Vector2(904, -567)
+shape = SubResource("RectangleShape2D_a7mdp")
+
+[node name="Saida" type="Area2D" parent="." unique_id=1655069719]
+script = ExtResource("4_a7mdp")
+target_scene = "uid://chlah7synhecj"
+spawn_marker_name = "ChegadaMausoleu"
+spawn_position = Vector2(1304, 63)
+
+[node name="CollisionShapeSaida" type="CollisionShape2D" parent="Saida" unique_id=1416033650]
+position = Vector2(-158, 11)
+shape = SubResource("RectangleShape2D_bbbmp")
+
+[node name="ChegadaPantano" type="Marker2D" parent="." unique_id=781760518]
+position = Vector2(9, 10)
+
+[node name="Player" parent="." unique_id=648860233 instance=ExtResource("5_n5ll2")]
+collision_layer = 3
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=618273399]
+limit_left = -231
+limit_top = -1663
+limit_right = 1851
+limit_bottom = 433
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

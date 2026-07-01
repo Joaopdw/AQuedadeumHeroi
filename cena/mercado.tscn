@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bv01rjeni5pli"]
+
+[ext_resource type="Texture2D" uid="uid://do8als3d6tha3" path="res://Art/Mercado.png" id="1_8bpme"]
+[ext_resource type="PackedScene" uid="uid://bjmsrbi5166br" path="res://cena/player.tscn" id="2_hmrhy"]
+[ext_resource type="Script" uid="uid://betjjyhqkclrc" path="res://scripts/ExitArea.gd" id="2_onp2v"]
+[ext_resource type="PackedScene" uid="uid://b37luk8ttu23r" path="res://cena/zeca.tscn" id="3_hmrhy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onp2v"]
+size = Vector2(338, 122)
+
+[node name="Mercado" type="Node2D" unique_id=1068029012]
+
+[node name="MapaM" type="Sprite2D" parent="." unique_id=351643276]
+position = Vector2(303, -312)
+scale = Vector2(1.8900195, 1.8900195)
+texture = ExtResource("1_8bpme")
+
+[node name="ChegadaVilaI" type="Marker2D" parent="." unique_id=960780357]
+position = Vector2(481, 347)
+
+[node name="SaidaMercado" type="Area2D" parent="." unique_id=1138058753]
+position = Vector2(481, 466)
+script = ExtResource("2_onp2v")
+target_scene = "uid://chlah7synhecj"
+spawn_marker_name = "VoltaMercado"
+spawn_position = Vector2(197, -440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaidaMercado" unique_id=59301052]
+position = Vector2(7, 12)
+shape = SubResource("RectangleShape2D_onp2v")
+
+[node name="Zeca" parent="." unique_id=1675393041 instance=ExtResource("3_hmrhy")]
+position = Vector2(883, -181)
+
+[node name="Player" parent="." unique_id=648860233 instance=ExtResource("2_hmrhy")]
+position = Vector2(480, 329)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1123673999]
+limit_left = -644
+limit_top = -1165
+limit_right = 1250
+limit_bottom = 541

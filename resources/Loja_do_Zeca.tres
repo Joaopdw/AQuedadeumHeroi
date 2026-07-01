@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopData" format=3 uid="uid://vk0a8dsweq5x"]
+
+[ext_resource type="Script" uid="uid://dy6erqlooul4h" path="res://scripts/resources/ShopData.gd" id="1_dtx8w"]
+[ext_resource type="Script" uid="uid://bpw2hhgdobijo" path="res://scripts/resources/ItemData.gd" id="2_qiqgd"]
+[ext_resource type="Resource" uid="uid://b7koduofbeimd" path="res://resources/items/potion_hp.tres" id="3_qiqgd"]
+[ext_resource type="Resource" uid="uid://cv8urtn1aq5su" path="res://resources/items/potion_Mp.tres" id="4_vs6su"]
+
+[resource]
+script = ExtResource("1_dtx8w")
+shop_name = "Loja do Zeca"
+stock = Array[ExtResource("2_qiqgd")]([ExtResource("3_qiqgd"), ExtResource("4_vs6su")])
+metadata/_custom_type_script = "uid://dy6erqlooul4h"

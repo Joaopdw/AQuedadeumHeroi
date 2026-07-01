@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bqe0jpsinj81u"]
+
+[ext_resource type="Script" uid="uid://c4wv5nbqog6ip" path="res://scripts/battle/BattleAction.gd" id="1_1ygxe"]
+[ext_resource type="Script" uid="uid://pael60mxdmhp" path="res://scripts/resources/EnemyData.gd" id="2_uncte"]
+[ext_resource type="Script" uid="uid://cb8x431yoo5of" path="res://scripts/resources/Lootentry.gd" id="2_vn5bb"]
+[ext_resource type="Resource" uid="uid://b7koduofbeimd" path="res://resources/items/potion_hp.tres" id="3_aeeub"]
+[ext_resource type="Texture2D" uid="uid://bq542i3y231nd" path="res://Art/LoboAtack.png" id="3_rqm8a"]
+[ext_resource type="Texture2D" uid="uid://ce4tnpupocrmf" path="res://Art/Lobo1.png" id="4_wnruv"]
+
+[sub_resource type="Resource" id="Resource_lpaep"]
+script = ExtResource("2_vn5bb")
+item = ExtResource("3_aeeub")
+metadata/_custom_type_script = "uid://cb8x431yoo5of"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rqm8a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_rqm8a")
+}],
+"loop": true,
+"name": &"LoboAttack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_wnruv")
+}],
+"loop": true,
+"name": &"LoboIdle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("2_uncte")
+enemy_name = "Lobo"
+gold_reward = 15
+loot_table = Array[ExtResource("2_vn5bb")]([SubResource("Resource_lpaep")])
+sprite_frames = SubResource("SpriteFrames_rqm8a")
+idle_anim = &"LoboIdle"
+attack_anim = &"LoboAttack"
+metadata/_custom_type_script = "uid://pael60mxdmhp"

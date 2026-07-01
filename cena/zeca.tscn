@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b37luk8ttu23r"]
+
+[ext_resource type="Script" uid="uid://bgsp3j0cbqths" path="res://scripts/NPC.gd" id="1_l17c7"]
+[ext_resource type="Resource" uid="uid://vk0a8dsweq5x" path="res://resources/Loja_do_Zeca.tres" id="2_yre4s"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yre4s"]
+radius = 47.0
+height = 152.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pg3we"]
+radius = 212.00943
+
+[node name="Zeca" type="StaticBody2D" unique_id=1675393041]
+script = ExtResource("1_l17c7")
+shop_data = ExtResource("2_yre4s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=996807839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863342318]
+shape = SubResource("CapsuleShape2D_yre4s")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1121427979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=816518205]
+shape = SubResource("CircleShape2D_pg3we")
+
+[node name="LabelInteragir" type="Label" parent="." unique_id=1403742860]
+offset_left = -43.0
+offset_top = -45.0
+offset_right = 43.0
+offset_bottom = -17.0

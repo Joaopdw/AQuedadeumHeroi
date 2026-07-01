@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cdwg0ly0cm76a"]
+
+[ext_resource type="Script" uid="uid://c4wv5nbqog6ip" path="res://scripts/battle/BattleAction.gd" id="1_a0m14"]
+[ext_resource type="Script" uid="uid://pael60mxdmhp" path="res://scripts/resources/EnemyData.gd" id="2_djv7o"]
+[ext_resource type="Script" uid="uid://cb8x431yoo5of" path="res://scripts/resources/Lootentry.gd" id="2_of4fr"]
+[ext_resource type="Resource" uid="uid://cv8urtn1aq5su" path="res://resources/items/potion_Mp.tres" id="3_plqr7"]
+[ext_resource type="Texture2D" uid="uid://w1eqq6fgthkt" path="res://Art/slimeArt1.png" id="3_qn8jy"]
+[ext_resource type="Resource" uid="uid://djxh5s008r3sd" path="res://resources/items/PresadeLobo.tres" id="4_qn8jy"]
+[ext_resource type="Texture2D" uid="uid://c8d6mbbo188os" path="res://Art/slimeArt2.png" id="4_tdwpi"]
+[ext_resource type="Texture2D" uid="uid://l7j7hma1oge7" path="res://Art/slimeArt3.png" id="5_yeo61"]
+[ext_resource type="Texture2D" uid="uid://d20k0itedtmag" path="res://Art/slimeArt4.png" id="6_lufmq"]
+[ext_resource type="Texture2D" uid="uid://cptakru1d61do" path="res://Art/slimeArt5.png" id="7_e0a88"]
+
+[sub_resource type="Resource" id="Resource_tdwpi"]
+script = ExtResource("2_of4fr")
+item = ExtResource("3_plqr7")
+chance = 0.3
+min_qty = 0
+max_qty = 2
+metadata/_custom_type_script = "uid://cb8x431yoo5of"
+
+[sub_resource type="Resource" id="Resource_yeo61"]
+script = ExtResource("2_of4fr")
+item = ExtResource("4_qn8jy")
+chance = 0.4
+min_qty = 0
+max_qty = 2
+metadata/_custom_type_script = "uid://cb8x431yoo5of"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_of4fr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qn8jy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tdwpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yeo61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lufmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e0a88")
+}],
+"loop": true,
+"name": &"SlimeAttack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qn8jy")
+}],
+"loop": true,
+"name": &"SlimeIdle",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("2_djv7o")
+enemy_name = "Slime"
+max_hp = 25
+attack = 5
+defense = 0
+speed = 10
+xp_reward = 15
+loot_table = Array[ExtResource("2_of4fr")]([SubResource("Resource_tdwpi"), SubResource("Resource_yeo61")])
+sprite_frames = SubResource("SpriteFrames_of4fr")
+idle_anim = &"SlimeIdle"
+attack_anim = &"SlimeAttack"
+sprite_scale = Vector2(0.5, 0.5)
+metadata/_custom_type_script = "uid://pael60mxdmhp"

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dn45a8bvm5yc1"]
+
+[ext_resource type="Texture2D" uid="uid://bq542i3y231nd" path="res://Art/LoboAtack.png" id="1_70x6h"]
+[ext_resource type="Texture2D" uid="uid://ce4tnpupocrmf" path="res://Art/Lobo1.png" id="1_dg1og"]
+
+[node name="Enemy" type="TextureButton" unique_id=718011145]
+offset_right = 80.0
+offset_bottom = 64.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_dg1og")
+texture_hover = ExtResource("1_70x6h")

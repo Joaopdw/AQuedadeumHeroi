@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cpd0ultslqqml"]
+
+[ext_resource type="Texture2D" uid="uid://jpijr4ncusei" path="res://Art/CaminhoCastelo.png" id="1_lr364"]
+[ext_resource type="PackedScene" uid="uid://bjmsrbi5166br" path="res://cena/player.tscn" id="2_4yyvk"]
+[ext_resource type="Script" uid="uid://cxiccd62qvy7u" path="res://scripts/area_battle.gd" id="3_5v1qf"]
+[ext_resource type="Script" uid="uid://pael60mxdmhp" path="res://scripts/resources/EnemyData.gd" id="4_81apr"]
+[ext_resource type="Resource" uid="uid://cdwg0ly0cm76a" path="res://resources/Enemies/Slime.tres" id="5_qru6x"]
+[ext_resource type="Resource" uid="uid://bqe0jpsinj81u" path="res://resources/Enemies/Lobo.tres" id="6_ju721"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vw1im"]
+size = Vector2(112, 297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qaeg5"]
+size = Vector2(416, 236.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8450"]
+size = Vector2(464, 303)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ax5wt"]
+size = Vector2(281.5, 80)
+
+[node name="CamCastelo" type="Node2D" unique_id=1487017850]
+
+[node name="CaminhoCastelo" type="Sprite2D" parent="." unique_id=1510713397]
+position = Vector2(86, 211.99998)
+scale = Vector2(3.195364, 3.195364)
+texture = ExtResource("1_lr364")
+
+[node name="Player" parent="." unique_id=648860233 instance=ExtResource("2_4yyvk")]
+position = Vector2(639, 267)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1216139668]
+limit_left = -788
+limit_top = -271
+limit_right = 960
+limit_bottom = 695
+
+[node name="SaidaCaminhoC" type="Area2D" parent="." unique_id=1740850025]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaidaCaminhoC" unique_id=1279503600]
+position = Vector2(901, 279)
+shape = SubResource("RectangleShape2D_vw1im")
+
+[node name="ChegadaVilaC" type="Marker2D" parent="." unique_id=593467564]
+position = Vector2(782.00006, 296.00003)
+rotation = 0.001988841
+
+[node name="BattleAreaCastelo2" type="Area2D" parent="." unique_id=1594347014]
+script = ExtResource("3_5v1qf")
+battle_chance = 0.05
+enemies = Array[ExtResource("4_81apr")]([ExtResource("5_qru6x"), ExtResource("6_ju721")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleAreaCastelo2" unique_id=258029215]
+position = Vector2(-302, 100)
+shape = SubResource("RectangleShape2D_qaeg5")
+
+[node name="BattleAreaCastelo1" type="Area2D" parent="." unique_id=891383281]
+script = ExtResource("3_5v1qf")
+battle_chance = 0.05
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleAreaCastelo1" unique_id=795031153]
+position = Vector2(169, 304.5)
+shape = SubResource("RectangleShape2D_c8450")
+
+[node name="SaidaCastelo" type="Area2D" parent="." unique_id=1471355486]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaidaCastelo" unique_id=309867713]
+position = Vector2(-289.75, -232)
+shape = SubResource("RectangleShape2D_ax5wt")
+
+[node name="ChegadaCatelo" type="Marker2D" parent="." unique_id=1537559128]
+position = Vector2(-290, -118)

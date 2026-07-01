@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://djxh5s008r3sd"]
+
+[ext_resource type="Script" uid="uid://bpw2hhgdobijo" path="res://scripts/resources/ItemData.gd" id="1_m3gb1"]
+[ext_resource type="Texture2D" uid="uid://c8hv5ybluvia" path="res://Art/Fang - Dente de lobo.png" id="1_pq2v2"]
+
+[resource]
+script = ExtResource("1_m3gb1")
+id = "Presa"
+display_name = "Presa de Lobo"
+description = "Presa de um lobo derrotado"
+icon = ExtResource("1_pq2v2")
+bonus_attack = 5
+sell_price = 20
+metadata/_custom_type_script = "uid://bpw2hhgdobijo"

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://chlah7synhecj"]
+
+[ext_resource type="Texture2D" uid="uid://77s08giotytf" path="res://Art/VilaUP.png" id="1_uqe2d"]
+[ext_resource type="Script" uid="uid://betjjyhqkclrc" path="res://scripts/ExitArea.gd" id="2_dqhv4"]
+[ext_resource type="PackedScene" uid="uid://bjmsrbi5166br" path="res://cena/player.tscn" id="3_dqhv4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybn00"]
+size = Vector2(163, 345)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_858mq"]
+size = Vector2(164.5, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uvol"]
+size = Vector2(365, 125.75)
+
+[node name="VilaInicial" type="Node2D" unique_id=1916421797]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=351465898]
+position = Vector2(319.00006, 116.99997)
+scale = Vector2(1.8952435, 1.8952435)
+texture = ExtResource("1_uqe2d")
+
+[node name="SaidaMausoleu" type="Area2D" parent="." unique_id=1295692698]
+script = ExtResource("2_dqhv4")
+target_scene = "uid://ck8vhmwa3gkg"
+spawn_marker_name = "ChegadaPantano"
+spawn_position = Vector2(9, 10)
+
+[node name="CollisionShapeSaida" type="CollisionShape2D" parent="SaidaMausoleu" unique_id=1350701468]
+position = Vector2(1449.5, 69.5)
+shape = SubResource("RectangleShape2D_ybn00")
+
+[node name="ChegadaMausoleu" type="Marker2D" parent="." unique_id=1928097204]
+position = Vector2(1304, 63)
+
+[node name="SaidaCastelo" type="Area2D" parent="." unique_id=1214778102]
+script = ExtResource("2_dqhv4")
+
+[node name="CollisionShapeSaida" type="CollisionShape2D" parent="SaidaCastelo" unique_id=2083832692]
+position = Vector2(-816.25, 61)
+shape = SubResource("RectangleShape2D_858mq")
+
+[node name="ChegadaCastelo" type="Marker2D" parent="." unique_id=1349304852]
+position = Vector2(-662, 63)
+
+[node name="SaidaMercado" type="Area2D" parent="." unique_id=1094814461]
+position = Vector2(3, 0)
+script = ExtResource("2_dqhv4")
+target_scene = "uid://bv01rjeni5pli"
+spawn_marker_name = "ChegadaVilaI"
+
+[node name="CollisionShapeSaida" type="CollisionShape2D" parent="SaidaMercado" unique_id=1143364589]
+position = Vector2(347, -657)
+shape = SubResource("RectangleShape2D_3uvol")
+
+[node name="VoltaMercado" type="Marker2D" parent="." unique_id=691071755]
+position = Vector2(197, -440)
+
+[node name="Player" parent="." unique_id=648860233 instance=ExtResource("3_dqhv4")]
+position = Vector2(342, 120)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1418831131]
+limit_left = -901
+limit_top = -720
+limit_right = 1538
+limit_bottom = 953
